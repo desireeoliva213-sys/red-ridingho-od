@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Little Red Riding Hood</title>
+
+  <style>
+    body {
+      background-color: tomato;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .book {
+      width: 80%;
+      max-width: 700px;
+      margin: auto;
+      perspective: 1000px;
+    }
+
+    .page {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      display: none;
+      animation: flip 0.6s;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    img {
+      width:, 100px;
+      height: 200px;
+      margin: 10px 0;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: darkred;
+      color: white;
+    }
+
+    button:hover {
+      background-color: crimson;
+    }
+
+    @keyframes flip {
+      from {
+        transform: rotateY(90deg);
+        opacity: 0;
+      }
+      to {
+        transform: rotateY(0deg);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Little Red Riding Hood</h1>
+  <b>Author: Charles Perrault</b>
+
+  <div class="book">
+
+    <!-- PAGE 1 -->
+    <div class="page active">
+      <img src="Red.jpg" alt="Little Red Riding Hood">
+      <p>
+        Once upon a time, there was a young girl who was loved by everyone,
+        especially her grandmother. She wore a red hood everywhere,
+        so everyone called her Little Red Riding Hood.
+      </p>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page">
+      <img src="red2.jpeg" alt="Walking in the woods">
+      <p>
+        One day, her mother asked her to take food to her sick grandmother
+        and warned her not to talk to strangers.
+      </p>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page">
+      <img src="red4.jpg" alt="The wolf">
+      <p>
+        In the forest, she met a wolf. Not knowing he was dangerous,
+        she told him where she was going.
+      </p>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page">
+      <img src="red3.jpg" alt="At grandmother's house">
+      <p>
+        The wolf went ahead, ate the grandmother,
+        and waited in her bed disguised as her.
+      </p>
+
+      <p>"Grandmother, what big eyes you have!"</p>
+      <p>"All the better to see you with."</p>
+      <p>"What big teeth you have!"</p>
+      <p>"All the better to eat you with!"</p>
+    </div>
+
+    <!-- PAGE 5 (NEW IMAGE) -->
+    <div class="page">
+      <img src="red5.jpg" alt="Wolf eats Red Riding Hood">
+      <p>
+        With that, the wolf ate Little Red Riding Hood as well,
+        and the story ends there.
+      </p>
+
+      <p>
+        <b>
+          Moral: Children should not talk to strangers,
+          because some "wolves" pretend to be kind.
+        </b>
+      </p>
+    </div>
+
+  </div>
+
+  <!-- BUTTONS -->
+  <div>
+    <button onclick="prevPage()">⬅ Previous</button>
+    <button onclick="nextPage()">Next ➡</button>
+  </div>
+
+  <p>Made by: Desiree Moira Oliva</p>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    let currentPage = 0;
+    const pages = document.querySelectorAll(".page");
+
+    function showPage(index) {
+      pages.forEach(page => page.classList.remove("active"));
+      pages[index].classList.add("active");
+    }
+
+    function nextPage() {
+      if (currentPage < pages.length - 1) {
+        currentPage++;
+        showPage(currentPage);
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 0) {
+        currentPage--;
+        showPage(currentPage);
+      }
+    }
+  </script>
+
+</body>
+</html>
